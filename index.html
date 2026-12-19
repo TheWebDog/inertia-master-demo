@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>惯性大师 · 冰城灯会 · 网页试滑</title>
+		<title>惯性大师 · 冰城</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -96,8 +96,17 @@ body {
 #load-intro { text-align: center; }
 #load-intro img { filter: drop-shadow(0 0 19px #8adffe45); }
 #load-intro h1 { margin: .35em 0 0; font-size: clamp(26px,6vmin,54px); letter-spacing: .06em; }
-#load-intro p { margin: 5px 0 3.2em; letter-spacing: .25em; color: #95e7fa; }
-#load-tip { font-size: 14px; color: #e2f2ff; }
+#load-intro p { margin: 4px 0 2.4em; letter-spacing: .26em; color: #95e7fa; }
+.ride-tip { font-size: clamp(16px, 2vmin, 21px); color: #f1f8ff; }
+.ride-tip kbd { font: bold .96em/1.3 sans-serif; padding: 2px 8px; border: 1px solid #ffc565; border-radius: 4px; color: #ffc565; }
+#load-tip { margin-top: 2.5em; font-size: 14px; color: #bdd8ee; }
+@media (prefers-reduced-motion: no-preference) {
+    #load-intro img { animation: snowfall 2.4s ease-in-out infinite; }
+    @keyframes snowfall {
+        0%,100% { transform: translateY(-4px); opacity: 1; }
+        50% { transform: translateY(3px); opacity: .78; }
+    }
+}
 #status-progress {
     position: static;
     margin: 18px auto 0;
@@ -125,9 +134,10 @@ body {
 			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
 			<div id="load-intro">
   <img width="74" height="74" src="index.icon.png" alt="">
-  <h1>冰城灯会</h1>
-  <p>惯性大师　·　网页试滑</p>
-  <div id="load-tip">正在准备街区与河湾</div>
+  <h1>惯性大师</h1>
+  <p>冰城</p>
+  <div class="ride-tip">自由滑行　按住 <kbd>W</kbd> 撑冰，松开滑行</div>
+  <div id="load-tip" role="status">正在载入冰城</div>
 </div>
 <progress id="status-progress"></progress>
 			<div id="status-notice"></div>
@@ -135,7 +145,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18264296,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18275216,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -229,7 +239,10 @@ const engine = new Engine(GODOT_CONFIG);
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
-                    if (current >= total) document.getElementById('load-tip').textContent = '正在准备冰砖与灯光，首次进入需要稍等片刻';
+                    if (current >= total) {
+                        statusProgress.removeAttribute('value');
+                        document.getElementById('load-tip').textContent = '正在准备冰面与灯光，首次进入需要稍等片刻';
+                    }
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
@@ -238,7 +251,7 @@ const engine = new Engine(GODOT_CONFIG);
 		}).then(() => {
 			const loadingSince = performance.now();
             function revealScene() {
-                if (window.lanternDrawn) {
+                if (window.inertiaReady) {
                     setStatusMode('hidden');
                     document.getElementById('canvas').focus();
                 } else if (performance.now() - loadingSince > 90000) {
