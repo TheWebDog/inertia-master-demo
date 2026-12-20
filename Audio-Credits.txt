@@ -34,3 +34,5 @@ Trimmed, equalized, repitched, mixed and delayed for pole tips, charge and impac
 No endorsement by the original artists is implied.
 可选合成配乐 Midwinter 由本项目制作，与上述第三方录音分开。
 Midwinter is an original optional score, separate from these recordings.
+北门拱廊的冰琴单音（ice_bell.wav）由本项目独立合成，未使用第三方采样。
+The ice bell in the north arcade (ice_bell.wav) is an original synthesized note with no third-party samples.

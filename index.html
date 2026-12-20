@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>惯性大师 · 冰城</title>
+		<title>惯性大师 · 冰城与林海</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -116,6 +116,9 @@ body {
 }
 #status-progress::-webkit-progress-bar { background: #355372; border-radius: 4px; }
 #status-progress::-webkit-progress-value { background: #ffbf67; border-radius: 4px; }
+
+#notices { position: absolute; top: 2%; right: 2%; padding: 5px; background: #071b34d9; font: 14px sans-serif; }
+#notices a { color: #aeddee; padding: 0 8px; }
 </style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -135,7 +138,8 @@ body {
 			<div id="load-intro">
   <img width="74" height="74" src="index.icon.png" alt="">
   <h1>惯性大师</h1>
-  <p>冰城</p>
+  <p>冰城漫游　林海速降</p>
+  <nav id="notices" aria-label="鸣谢与许可"><a href="Audio-Credits.txt" target="_blank" rel="noopener">声音署名</a> · <a href="Godot-LICENSE.txt" target="_blank" rel="noopener">引擎许可</a> · <a href="Font-OFL.txt" target="_blank" rel="noopener">字体许可</a></nav>
   <div class="ride-tip">自由滑行　按住 <kbd>W</kbd> 撑冰，松开滑行</div>
   <div id="load-tip" role="status">正在载入冰城</div>
 </div>
@@ -145,7 +149,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18275216,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18630000,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -252,6 +256,7 @@ const engine = new Engine(GODOT_CONFIG);
 			const loadingSince = performance.now();
             function revealScene() {
                 if (window.inertiaReady) {
+                    document.body.appendChild(document.querySelector('#notices'));
                     setStatusMode('hidden');
                     document.getElementById('canvas').focus();
                 } else if (performance.now() - loadingSince > 90000) {
